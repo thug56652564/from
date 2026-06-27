@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lead Form</title>
+</head>
+<body>
+
+<h2>Lead Form</h2>
+
+<form id="leadForm">
+<input type="text" id="name" placeholder="Name" required><br><br>
+
+<input type="email" id="email" placeholder="Email" required><br><br>
+
+<input type="text" id="phone" placeholder="Phone" required><br><br>
+
+<button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("leadForm").addEventListener("submit", async function(e){
+e.preventDefault();
+
+await fetch("PASTE_YOUR_PRODUCTION_WEBHOOK_URL_HERE",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+name:document.getElementById("name").value,
+email:document.getElementById("email").value,
+phone:document.getElementById("phone").value
+})
+});
+
+alert("Lead Submitted Successfully!");
+});
+</script>
+
+</body>
+</html>
